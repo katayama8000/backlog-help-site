@@ -41,6 +41,25 @@ Open the preview URL printed by Astro. Try searching for Japanese terms such as 
 - Open a PR, review the content, and build/deploy only the approved main branch.
 - Replace the placeholder content with approved public articles before any real publication.
 
+### Search aliases
+
+Add alternative words and natural-language questions to article frontmatter:
+
+```yaml
+---
+title: 課題の担当者を変更する
+searchAliases:
+  - 担当を変えたい
+  - 別の人に仕事を振りたい
+  - タスクを引き継ぎたい
+  - アサインを変更したい
+---
+```
+
+The Starlight schema validates the optional list; the article footer adds it to the indexed body (with lower ranking weight) during the static build, so Japanese word segmentation works. These phrases are indexed but not rendered as visible article text. Editors (or an AI assisting an editor) can add and review them in the same PR as the article. No AI inference, embedding, or typo correction runs at search time. This is keyword matching with curated aliases, not unrestricted semantic search.
+
+Try `メールが来ない`, `スクショを貼りたい`, or `別の人に仕事を振りたい`. Search metadata is public in the generated index, so never add confidential phrases or private search-log entries.
+
 ## Backlog Git
 
 The same repository layout can live in a Backlog Git repository instead of GitHub. For a real deployment, put the content and Astro application in the same repository, configure a CI job to check out the approved revision through its Git remote (for example over SSH using a dedicated read-only credential), then run:

@@ -1,1 +1,7 @@
-<!-- The page frame renders the shared feedback and return navigation outside the article card. -->
+---
+const { searchAliases } = Astro.locals.starlightRoute.entry.data;
+---
+<!-- Index aliases as body text so Pagefind uses Japanese word segmentation. -->
+{searchAliases?.length > 0 && (
+  <span hidden data-pagefind-weight="0.5">{searchAliases.join('。 ')}</span>
+)}
