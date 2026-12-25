@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import HelpHeader from '../components/HelpHeader.astro';
 
 const categories = [
   { id: 'all', label: 'すべて' },
@@ -32,15 +33,7 @@ const popularWords = ['課題', '状態', '担当者', '期限', '添付ファ�
     <link rel="icon" href="/favicon.svg" />
   </head>
   <body data-pagefind-ignore="all">
-    <header class="header">
-      <a class="brand" href="/" aria-label="ヘルプセンター トップページ">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none"><rect x="3" y="3" width="34" height="34" rx="10" fill="currentColor"/><path d="M12 13h16v16H12z" fill="white"/><path d="M16 18h8m-8 4h8m-8 4h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </span>
-        <span class="brand-name">Help Center</span><span class="divider" aria-hidden="true"></span><span class="brand-label">ヘルプセンター</span>
-      </a>
-      <span class="demo-badge">サンプル</span>
-    </header>
+    <HelpHeader />
 
     <main>
       <section class="hero" aria-labelledby="search-heading">
@@ -226,14 +219,6 @@ const popularWords = ['課題', '状態', '担当者', '期限', '添付ファ�
   a { color: inherit; text-decoration: none; }
   :focus-visible { outline: 3px solid #268c70; outline-offset: 3px; }
   [hidden] { display: none !important; }
-  .header { background: white; display: flex; align-items: center; justify-content: space-between; height: 70px; padding: 0 28px; border-bottom: 1px solid #dce9e4; }
-  .brand { display: flex; align-items: center; gap: 12px; color: #359f80; font-weight: 700; }
-  .brand-mark { width: 34px; display: inline-flex; }
-  .brand-mark svg { width: 100%; }
-  .brand-name { font-size: 24px; letter-spacing: -1px; }
-  .divider { height: 30px; width: 1px; background: #86cdb5; margin: 0 2px; }
-  .brand-label { font-size: 18px; }
-  .demo-badge { font-size: 12px; color: #657973; border: 1px solid #dce9e4; border-radius: 20px; padding: 3px 10px; }
   .hero { background: #cbeee3; padding: 70px 20px 66px; }
   .search-wrap { max-width: 780px; margin: 0 auto; }
   .hero h1 { margin: 0 0 22px; font-size: 22px; font-weight: 650; text-align: center; }
@@ -269,12 +254,6 @@ const popularWords = ['課題', '状態', '担当者', '期限', '添付ファ�
   .word-list button:hover { border-color: #61ba9b; background: #d9f4e9; }
   footer { text-align: center; padding: 20px; color: #71807a; font-size: 12px; border-top: 1px solid #e0e9e5; }
   @media (max-width: 640px) {
-    .header { height: 60px; padding: 0 14px; }
-    .brand { gap: 7px; }
-    .brand-mark { width: 27px; }
-    .brand-name { font-size: 17px; }
-    .brand-label { font-size: 14px; }
-    .demo-badge { display: none; }
     .hero { padding: 40px 16px 52px; }
     .hero h1 { font-size: 19px; }
     .search-field { padding: 0 8px 0 12px; gap: 7px; min-height: 48px; }

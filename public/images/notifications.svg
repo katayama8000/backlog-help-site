@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="title">
+<title id="title">通知の設定（架空の画面）</title>
+<rect width="720" height="300" rx="16" fill="#edf5f2"/>
+<rect x="24" y="22" width="672" height="256" rx="10" fill="white" stroke="#c9ddd5"/>
+<g font-family="system-ui, sans-serif" fill="#303b3b">
+<rect x="24" y="22" width="672" height="52" rx="10" fill="#e1f2eb"/>
+<text x="46" y="54" font-size="20" font-weight="650">通知の設定</text>
+<text x="650" y="54" text-anchor="end" font-size="11" fill="#657973">操作例</text>
+<text x="48" y="110" font-size="14" font-weight="600">通知を受け取る</text>
+<rect x="48" y="119" width="300" height="46" rx="5" fill="#f8faf9" stroke="#c9ddd5"/>
+<text x="61" y="148" font-size="16">有効</text>
+<text x="372" y="110" font-size="14" font-weight="600">通知の対象</text>
+<rect x="372" y="119" width="300" height="46" rx="5" fill="#f8faf9" stroke="#c9ddd5"/>
+<text x="385" y="148" font-size="16">参加プロジェクト</text>
+<text x="48" y="211" font-size="12" fill="#657973">デモ用の架空の画面です。公式画面ではありません。</text>
+<rect x="564" y="229" width="108" height="34" rx="6" fill="#23876a"/>
+<text x="618" y="251" font-size="14" text-anchor="middle" fill="white" font-weight="650">保存</text>
+</g></svg>

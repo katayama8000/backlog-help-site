@@ -8,3 +8,9 @@
   --sl-color-accent: #248d70;
   --sl-color-accent-high: #134e3d;
 }
+
+:root[data-theme='light'] .starlight-aside--tip {
+  background: #e7f7f0;
+  border-inline-start-color: #42a989;
+  --sl-color-asides-text-accent: #23664f;
+}

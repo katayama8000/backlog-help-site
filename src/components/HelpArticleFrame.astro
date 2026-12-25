@@ -1,0 +1,63 @@
+---
+const isNotFound = Astro.locals.starlightRoute.entry.id === '404';
+---
+<div class="help-article-page">
+  <slot name="header" />
+  <div class="help-article-frame">
+    <slot />
+  </div>
+  {!isNotFound && <section class="feedback" data-pagefind-ignore aria-label="記事への評価">
+    <p>この記事で疑問は解決しましたか？</p>
+    <div class="feedback-actions" role="group" aria-label="記事の評価">
+      <button type="button" data-feedback="yes" aria-pressed="false">はい</button>
+      <button type="button" data-feedback="no" aria-pressed="false">いいえ</button>
+    </div>
+    <p class="feedback-message" role="status" hidden></p>
+  </section>}
+  <nav class="return-nav" data-pagefind-ignore aria-label="ヘルプセンターへ戻る">
+    <a href="/"><span aria-hidden="true">‹</span> 検索画面に戻る</a>
+  </nav>
+  <footer data-pagefind-ignore>Git-backed help center · Astro / Starlight / Pagefind</footer>
+</div>
+<script>
+  const message = document.querySelector<HTMLElement>('.feedback-message');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-feedback]');
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    if (message) {
+      message.textContent = 'ご協力ありがとうございます。（サンプルのため送信はされません）';
+      message.hidden = false;
+    }
+  }));
+</script>
+<style>
+  .help-article-page { min-height: 100vh; display: flex; flex-direction: column; background: #f8fafa; color: #303b3b; }
+  .help-article-frame { max-width: 820px; width: 100%; margin: 48px auto 0; padding-inline: 20px; }
+  .help-article-frame :global(main) { margin: 0; padding: 0 !important; background: white; border: 1px solid #e1e8e5; border-radius: 9px; box-shadow: 0 2px 5px #18372c05; overflow: hidden; }
+  .help-article-frame :global(.content-panel) { padding: 23px 32px; border: 0; }
+  .help-article-frame :global(.content-panel:first-child) { padding-bottom: 0; }
+  .help-article-frame :global(.content-panel + .content-panel) { padding-top: 22px; border: 0; }
+  .help-article-frame :global(.sl-container) { max-width: none; margin: 0; }
+  .help-article-frame :global(h1) { color: #303b3b; font-size: 25px; line-height: 1.5; margin: 0; font-weight: 700; padding-bottom: 17px; border-bottom: 1px solid #e1e8e5; }
+  .help-article-frame :global(.sl-markdown-content) { color: #303b3b; font-size: 16px; line-height: 1.9; }
+  .help-article-frame :global(.sl-markdown-content img) { display: block; border: 1px solid #e1e8e5; border-radius: 8px; max-width: 100%; height: auto; margin: 24px auto; }
+  .help-article-frame :global(.sl-markdown-content a) { color: #23876a; }
+  .feedback { text-align: center; margin: 50px auto 0; padding: 0 20px; color: #475b54; font-size: 14px; }
+  .feedback p { margin: 0 0 12px; }
+  .feedback-actions { display: flex; justify-content: center; gap: 12px; }
+  .feedback button { min-width: 80px; font: inherit; color: #23876a; border: 1px solid #68bba0; background: white; border-radius: 5px; padding: 8px 20px; cursor: pointer; }
+  .feedback button:hover, .feedback button[aria-pressed=true] { background: #d7f4e9; }
+  .feedback-message { margin-top: 14px !important; color: #566d64; }
+  .return-nav { display: flex; justify-content: center; padding: 44px 20px; }
+  .return-nav a { display: inline-flex; gap: 8px; align-items: center; padding: 11px 20px; border: 1px solid #7f9b90; border-radius: 5px; background: white; color: #354b43; text-decoration: none; font-size: 15px; }
+  .return-nav a:hover { background: #ecfaf5; }
+  .return-nav span { font-size: 22px; line-height: 1; }
+  footer { margin-top: auto; text-align: center; padding: 20px; font-size: 12px; color: #71807a; border-top: 1px solid #e0e9e5; }
+  @media (max-width: 640px) {
+    .help-article-frame { margin-top: 24px; padding-inline: 12px; }
+    .help-article-frame :global(.content-panel) { padding: 20px; }
+    .help-article-frame :global(h1) { font-size: 21px; }
+    .help-article-frame :global(.sl-markdown-content) { font-size: 15px; }
+    .feedback { margin-top: 32px; }
+  }
+</style>

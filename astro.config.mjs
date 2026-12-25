@@ -10,11 +10,15 @@ export default defineConfig({
       customCss: ['./src/styles/starlight.css'],
       defaultLocale: 'root',
       locales: { root: { label: '日本語', lang: 'ja' } },
-      sidebar: [
-        { label: 'はじめに', items: [{ label: 'ヘルプセンター', link: '/' }, { slug: 'guides/getting-started' }, { slug: 'guides/team-members' }] },
-        { label: '課題管理', items: [{ autogenerate: { directory: 'issues' } }] },
-        { label: 'よくある質問', items: [{ autogenerate: { directory: 'faq' } }] },
-      ],
+      tableOfContents: false,
+      sidebar: [],
+      components: {
+        Header: './src/components/HelpHeader.astro',
+        PageFrame: './src/components/HelpArticleFrame.astro',
+        TwoColumnContent: './src/components/HelpArticleContent.astro',
+        Footer: './src/components/HelpArticleFooter.astro',
+        ThemeProvider: './src/components/LightTheme.astro',
+      },
     }),
   ],
 });

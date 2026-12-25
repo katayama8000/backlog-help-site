@@ -1,0 +1,28 @@
+<header class="help-header">
+  <a class="brand" href="/" aria-label="ヘルプセンター トップページ">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none"><rect x="3" y="3" width="34" height="34" rx="10" fill="currentColor"/><path d="M12 13h16v16H12z" fill="white"/><path d="M16 18h8m-8 4h8m-8 4h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-name">Help Center</span><span class="divider" aria-hidden="true"></span><span class="brand-label">ヘルプセンター</span>
+  </a>
+  <span class="demo-badge">サンプル</span>
+</header>
+
+<style>
+  .help-header { background: white; display: flex; align-items: center; justify-content: space-between; height: 70px; padding: 0 28px; border-bottom: 1px solid #dce9e4; font-family: system-ui, sans-serif; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #359f80; font-weight: 700; text-decoration: none; }
+  .brand-mark { width: 34px; display: inline-flex; }
+  .brand-mark svg { width: 100%; }
+  .brand-name { font-size: 24px; letter-spacing: -1px; }
+  .divider { height: 30px; width: 1px; background: #86cdb5; margin: 0 2px; }
+  .brand-label { font-size: 18px; }
+  .demo-badge { font-size: 12px; color: #657973; border: 1px solid #dce9e4; border-radius: 20px; padding: 3px 10px; }
+  @media (max-width: 640px) {
+    .help-header { height: 60px; padding: 0 14px; }
+    .brand { gap: 7px; }
+    .brand-mark { width: 27px; }
+    .brand-name { font-size: 17px; }
+    .brand-label { font-size: 14px; }
+    .demo-badge { display: none; }
+  }
+</style>
