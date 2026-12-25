@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390" role="img" aria-labelledby="title desc">
+  <title id="title">架空の課題追加フォーム</title>
+  <desc id="desc">件名、担当者、期限、登録ボタンのサンプル図</desc>
+  <rect width="720" height="390" rx="16" fill="#f1f5f9"/>
+  <rect x="26" y="24" width="668" height="342" rx="12" fill="#fff" stroke="#cbd5e1"/>
+  <g font-family="system-ui, sans-serif" fill="#172033">
+    <text x="54" y="70" font-size="24" font-weight="700">課題を追加</text>
+    <text x="54" y="102" font-size="12" fill="#64748b">デモ用フォーム（公式画面ではありません）</text>
+    <text x="54" y="144" font-size="14" font-weight="600">件名</text>
+    <rect x="54" y="154" width="612" height="48" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="68" y="184" font-size="16">公開前にリンクを確認する</text>
+    <text x="54" y="232" font-size="14" font-weight="600">担当者</text>
+    <text x="370" y="232" font-size="14" font-weight="600">期限</text>
+    <rect x="54" y="242" width="296" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="370" y="242" width="296" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="68" y="270" font-size="15">サンプルユーザー</text>
+    <text x="384" y="270" font-size="15">2027-01-15</text>
+    <rect x="558" y="310" width="108" height="36" rx="6" fill="#16735a"/>
+    <text x="612" y="333" fill="#fff" font-size="14" text-anchor="middle" font-weight="600">登録</text>
+  </g>
+</svg>
