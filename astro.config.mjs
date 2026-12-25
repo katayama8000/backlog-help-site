@@ -6,7 +6,7 @@ export default defineConfig({
   output: 'static',
   integrations: [
     starlight({
-      title: 'ヘルプセンター（PoC）',
+      title: 'ヘルプセンター',
       defaultLocale: 'root',
       locales: { root: { label: '日本語', lang: 'ja' } },
       sidebar: [

@@ -1,4 +1,4 @@
-# Git-backed help center PoC
+# Git-backed help center
 
 A Japanese help-site prototype using Astro, Starlight and Pagefind. Markdown and images are the content source; the compiled site is fully static. All example content and artwork are synthetic, not official Backlog help or screenshots.
 
@@ -18,18 +18,18 @@ The site never contacts Git at request time. No search service, database or AI i
 
 ## Local development
 
-Requires Node.js compatible with the pinned Astro version and pnpm.
+Requires Bun (see `packageManager` in package.json).
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm dev
+bun install --frozen-lockfile
+bun --bun run dev
 ```
 
 Build and preview production output (search is generated during the build):
 
 ```sh
-pnpm build
-pnpm preview
+bun --bun run build
+bun --bun run preview
 ```
 
 Open the preview URL printed by Astro. Try searching for Japanese terms such as `担当者`, `課題の状態`, and `添付ファイル`.
@@ -46,8 +46,8 @@ Open the preview URL printed by Astro. Try searching for Japanese terms such as 
 The same repository layout can live in a Backlog Git repository instead of GitHub. For a real deployment, put the content and Astro application in the same repository, configure a CI job to check out the approved revision through its Git remote (for example over SSH using a dedicated read-only credential), then run:
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm build
+bun install --frozen-lockfile
+bun --bun run build
 ```
 
 Publish only `dist/` to a static hosting provider. Keep the SSH key and repository credentials in CI; never embed them in the frontend. The static site and search index contain public content, so use a dedicated repository with no internal drafts or confidential assets. No real Backlog remote, credentials, CI deployment or external hosting is configured in this demo.
