@@ -44,6 +44,7 @@ const popularWords = ['課題', '状態', '担当者', '期限', '添付ファ�
             <input id="search-input" type="search" placeholder="キーワードを入力してください" aria-label="ヘルプ記事を検索" autocomplete="off" />
             <button type="submit" class="search-submit">検索</button>
           </form>
+          <div class="ai-search"><button type="button" id="semantic-search">✦ AIで意味検索</button><span>言葉が違っても、意味の近い記事を探します（初回のみAIを読み込み）</span></div>
           <div class="categories" role="group" aria-label="記事のカテゴリ">
             {categories.map(({ id, label }) => <button type="button" data-category={id} aria-pressed={id === 'all'}>{label}</button>)}
           </div>
@@ -93,6 +94,10 @@ const popularWords = ['課題', '状態', '担当者', '期限', '添付ファ�
     </main>
     <footer>Git-backed help center · Astro / Starlight / Pagefind</footer>
     <script>
+      import type { SemanticResult } from '../lib/semantic-search';
+      const aiButton = document.querySelector<HTMLButtonElement>('#semantic-search');
+      let worker: Worker | undefined;
+      let semanticMode = false;
       const form = document.querySelector<HTMLFormElement>('.search-field');
       const input = document.querySelector<HTMLInputElement>('#search-input');
       const heading = document.querySelector<HTMLElement>('#result-heading');
@@ -138,6 +143,7 @@ const popularWords = ['課題', '状態', '担当者', '期限', '添付ファ�
 
       async function search() {
         if (!input || !heading || !count || !groups || !results) return;
+        semanticMode = false;
         const sequence = ++generation;
         const keyword = input.value.trim();
         if (!keyword) { browse(); return; }
@@ -181,7 +187,65 @@ const popularWords = ['課題', '状態', '担当者', '期限', '添付ファ�
         }
       }
 
+      function searchSemantic() {
+        if (!input || !heading || !count || !groups || !results) return;
+        clearTimeout(timer);
+        const keyword = input.value.trim();
+        const sequence = ++generation;
+        if (!keyword) { semanticMode = false; browse(); return; }
+        semanticMode = true;
+        heading.textContent = 'AI検索結果（関連度順）';
+        count.textContent = 'AIで検索中…';
+        groups.hidden = true;
+        results.hidden = true;
+        results.replaceChildren();
+        setMessage('初回はAIの読み込みに時間がかかることがあります。');
+        if (!worker) {
+          worker = new Worker(new URL('../lib/semantic-worker.ts', import.meta.url), { type: 'module' });
+          worker.onmessage = ({ data }: MessageEvent<{ sequence: number; results?: SemanticResult[]; error?: string }>) => {
+            if (data.sequence !== generation) return;
+            if (data.error) {
+              console.warn('Semantic search failed:', data.error);
+              count.textContent = '';
+              setMessage('AI検索を利用できませんでした。通常の検索をお試しください。');
+              return;
+            }
+            let total = 0;
+            for (const page of data.results ?? []) {
+              const url = safeResultUrl(page.url);
+              if (!url) continue;
+              const item = document.createElement('li');
+              const link = document.createElement('a');
+              link.href = url.pathname;
+              link.className = 'result-link';
+              const title = document.createElement('strong');
+              title.textContent = page.title;
+              const excerpt = document.createElement('span');
+              excerpt.textContent = page.excerpt;
+              link.append(title, excerpt);
+              item.append(link);
+              results.append(item);
+              total++;
+            }
+            count.textContent = total + ' 件';
+            results.hidden = total === 0;
+            setMessage(total === 0 ? '関連する記事がありません。' : '');
+          };
+          worker.onerror = () => {
+            worker?.terminate();
+            worker = undefined;
+            if (!semanticMode) return;
+            count.textContent = '';
+            setMessage('AIを読み込めませんでした。通常の検索をお試しください。');
+          };
+        }
+        worker.postMessage({ sequence, keyword, category });
+      }
+
+      aiButton?.addEventListener('click', searchSemantic);
+
       function schedule() {
+        semanticMode = false;
         clearTimeout(timer);
         // Invalidate the current request as soon as input changes.
         generation++;
@@ -194,7 +258,7 @@ const popularWords = ['課題', '状態', '担当者', '期限', '添付ファ�
         button.addEventListener('click', () => {
           category = button.dataset.category ?? 'all';
           document.querySelectorAll('[data-category]').forEach((element) => element.setAttribute('aria-pressed', String(element === button)));
-          clearTimeout(timer); void search();
+          clearTimeout(timer); if (semanticMode) searchSemantic(); else void search();
         });
       });
       document.querySelectorAll<HTMLButtonElement>('[data-word]').forEach((button) => {
@@ -228,6 +292,9 @@ const popularWords = ['課題', '状態', '担当者', '期限', '添付ファ�
   .search-field:focus-within { box-shadow: 0 0 0 4px #86cfb6; }
   .search-submit { border: 0; color: white; font-weight: 700; background: #389c7d; padding: 8px 18px; border-radius: 5px; white-space: nowrap; }
   .search-submit:hover { background: #277d63; }
+  .ai-search { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 13px; font-size: 12px; color: #345c52; }
+  .ai-search button { color: #236849; background: #fff; border: 1px solid #62bc9c; border-radius: 6px; padding: 5px 12px; font-weight: 700; }
+  .ai-search button:hover { background: #edf9f5; }
   .categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 26px; }
   .categories button { background: white; border: 1px solid #8ca99e; border-radius: 5px; font-weight: 600; color: #384c46; min-height: 44px; }
   .categories button[aria-pressed=true] { color: white; border-color: #2e8f72; background: #2e8f72; }
