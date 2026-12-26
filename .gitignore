@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 .env.*
 !.env.example
+
+# Generated local AI model and runtime assets
+/public/semantic-model/
